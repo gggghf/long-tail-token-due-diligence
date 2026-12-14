@@ -66,6 +66,24 @@ COINGECKO_API_KEY=... python3 demo.py --coin bonk
 python3 demo.py --fixture jupiter --json
 ```
 
+## How CoinGecko API is used
+
+CoinGecko API v3 is the core market-data source. In live mode the agent calls
+`/coins/{id}` for price, market cap, FDV, 24h volume, price changes, ATH
+drawdown, community/developer scores, and platform data used to resolve the
+token's Solana mint address. Set `COINGECKO_API_KEY` (see `.env.example`) to
+use an Analyst/Pro key via the `x-cg-pro-api-key` header; without a key it
+uses the public endpoint at low rate. Market data shown in reports is
+attributed to CoinGecko.
+
+## How Solana is used
+
+Solana mainnet public JSON-RPC verifies the token on-chain:
+`getTokenSupply` for actual supply and `getAccountInfo` for mint-account
+state, including whether mint authority has been revoked. The agent
+cross-checks on-chain supply against CoinGecko circulating supply and flags
+mismatches instead of hiding them.
+
 ## Data sources
 
 - CoinGecko API v3 (`/coins/{id}`, `/coins/markets`). Works keyless on the
