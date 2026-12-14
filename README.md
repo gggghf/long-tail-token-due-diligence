@@ -28,7 +28,7 @@ Given a CoinGecko coin id (e.g. `bonk`, `jupiter-exchange-solana`), the agent:
 - **Momentum stability** — 7d/30d price change magnitude (extreme moves penalized).
 - **Drawdown** — distance from ATH.
 - **On-chain hygiene** — Solana mint authority revoked, supply matches
-  CoinGecko circulating supply within tolerance.
+  CoinGecko total supply within tolerance.
 - **Community/dev signals** — CoinGecko community & developer scores.
 
 Weights are explicit constants in `src/scoring.py`; no black box.
@@ -81,7 +81,7 @@ attributed to CoinGecko.
 Solana mainnet public JSON-RPC verifies the token on-chain:
 `getTokenSupply` for actual supply and `getAccountInfo` for mint-account
 state, including whether mint authority has been revoked. The agent
-cross-checks on-chain supply against CoinGecko circulating supply and flags
+cross-checks on-chain supply against CoinGecko total supply and flags
 mismatches instead of hiding them.
 
 ## Data sources

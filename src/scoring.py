@@ -36,7 +36,7 @@ def liquidity_score(volume_24h, market_cap):
     if volume_24h is None or market_cap is None or volume_24h < 0 or market_cap <= 0:
         return None, "volume/market-cap unavailable"
     ratio = volume_24h / market_cap
-    # ratio 0 -> 0 (dead market), 0.01 -> ~25, 0.05 -> ~55, 0.20 -> ~90
+    # ratio 0 -> 0 (dead market), 0.01 -> 20, 0.05 -> ~44.7, 0.20 -> ~89.4, 0.25+ -> 100
     score = _clamp(200 * (ratio ** 0.5))
     return score, f"24h volume / market cap = {ratio:.3f}"
 
@@ -46,7 +46,7 @@ def valuation_score(fdv, market_cap):
     if fdv is None or market_cap is None or fdv <= 0 or market_cap <= 0:
         return None, "FDV/market-cap unavailable"
     ratio = fdv / market_cap
-    # ratio 1 -> 100, 2 -> 70, 5 -> 25, >=8 -> ~5
+    # ratio 1 -> 100, 2 -> 70, 5 -> ~9.1, >=~7.2 -> 0 (clamped)
     score = _clamp(100 - 30 * (ratio - 1) ** 0.8) if ratio >= 1 else 100.0
     return score, f"FDV / market cap = {ratio:.2f} (unlock overhang proxy)"
 
@@ -70,8 +70,14 @@ def drawdown_score(ath_change_pct):
     return score, f"{ath_change_pct:.1f}% from ATH"
 
 
-def onchain_score(mint_authority_revoked, supply_onchain, circulating_supply):
-    supply_onchain, circulating_supply = _num(supply_onchain), _num(circulating_supply)
+def onchain_score(mint_authority_revoked, supply_onchain, reference_supply):
+    """reference_supply: CoinGecko total supply (fallback: circulating).
+
+    Solana getTokenSupply returns total minted supply, so the like-for-like
+    CoinGecko figure is total_supply, not circulating_supply (which excludes
+    locked/vesting tokens and would fake a mismatch for e.g. JUP/PYTH).
+    """
+    supply_onchain, reference_supply = _num(supply_onchain), _num(reference_supply)
     if mint_authority_revoked is None and supply_onchain is None:
         return None, "no Solana on-chain data"
     score = 50.0
@@ -82,11 +88,11 @@ def onchain_score(mint_authority_revoked, supply_onchain, circulating_supply):
     elif mint_authority_revoked is False:
         score -= 30
         notes.append("mint authority ACTIVE (inflation risk)")
-    if supply_onchain and circulating_supply and supply_onchain > 0 and circulating_supply > 0:
-        rel = abs(supply_onchain - circulating_supply) / max(supply_onchain, circulating_supply)
+    if supply_onchain and reference_supply and supply_onchain > 0 and reference_supply > 0:
+        rel = abs(supply_onchain - reference_supply) / max(supply_onchain, reference_supply)
         if rel < 0.05:
             score += 20
-            notes.append("on-chain supply matches CoinGecko circulating supply")
+            notes.append("on-chain supply matches CoinGecko total supply")
         elif rel > 0.5:
             score -= 20
             notes.append(f"supply mismatch vs CoinGecko ({rel:.0%} apart)")
@@ -127,6 +133,8 @@ def score_coin(coin, onchain=None):
         "onchain": onchain_score(
             onchain.get("mint_authority_revoked"),
             onchain.get("supply_onchain"),
+            # Like-for-like: on-chain minted supply vs CoinGecko total
+            # supply; circulating only as fallback when total is missing.
             md.get("total_supply") or md.get("circulating_supply"),
         ),
         "community": community_score(coin.get("community_score"), coin.get("developer_score")),
