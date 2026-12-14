@@ -98,7 +98,7 @@ mismatches instead of hiding them.
 python3 -m unittest discover -s tests -v
 ```
 
-Tests run fully offline against fixtures in `tests/fixtures/` (38 tests:
+Tests run fully offline against fixtures in `tests/fixtures/` (44 tests:
 scoring, boundary/malformed-input handling, mocked CoinGecko/Solana
 clients, fixture integrity, and the CLI).
 
