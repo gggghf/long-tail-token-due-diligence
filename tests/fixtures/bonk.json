@@ -1,0 +1,39 @@
+{
+  "_fixture_note": "Illustrative offline snapshot for tests/demo only; values are approximated, not live market data. Use --coin for live CoinGecko data.",
+  "coin": {
+    "community_score": 62.5,
+    "developer_score": 41.2,
+    "id": "bonk",
+    "market_cap_rank": 65,
+    "market_data": {
+      "ath_change_percentage": {
+        "usd": -78.5
+      },
+      "circulating_supply": 82000000000000,
+      "current_price": {
+        "usd": 1.23e-05
+      },
+      "fully_diluted_valuation": {
+        "usd": 1150000000
+      },
+      "market_cap": {
+        "usd": 1010000000
+      },
+      "price_change_percentage_30d": 22.1,
+      "price_change_percentage_7d": -8.4,
+      "total_supply": 93000000000000,
+      "total_volume": {
+        "usd": 85000000
+      }
+    },
+    "name": "Bonk",
+    "platforms": {
+      "solana": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+    },
+    "symbol": "bonk"
+  },
+  "onchain": {
+    "mint_authority_revoked": true,
+    "supply_onchain": 92900000000000
+  }
+}

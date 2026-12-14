@@ -1,0 +1,39 @@
+{
+  "_fixture_note": "Illustrative offline snapshot for tests/demo only; values are approximated, not live market data. Use --coin for live CoinGecko data.",
+  "coin": {
+    "community_score": 70.1,
+    "developer_score": 55.8,
+    "id": "jupiter-exchange-solana",
+    "market_cap_rank": 92,
+    "market_data": {
+      "ath_change_percentage": {
+        "usd": -88.0
+      },
+      "circulating_supply": 3140000000,
+      "current_price": {
+        "usd": 0.21
+      },
+      "fully_diluted_valuation": {
+        "usd": 1450000000
+      },
+      "market_cap": {
+        "usd": 660000000
+      },
+      "price_change_percentage_30d": -14.7,
+      "price_change_percentage_7d": 5.2,
+      "total_supply": 6900000000,
+      "total_volume": {
+        "usd": 42000000
+      }
+    },
+    "name": "Jupiter",
+    "platforms": {
+      "solana": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+    },
+    "symbol": "jup"
+  },
+  "onchain": {
+    "mint_authority_revoked": true,
+    "supply_onchain": 6900000000
+  }
+}

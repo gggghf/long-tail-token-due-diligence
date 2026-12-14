@@ -1,0 +1,39 @@
+{
+  "_fixture_note": "Illustrative offline snapshot for tests/demo only; values are approximated, not live market data. Use --coin for live CoinGecko data.",
+  "coin": {
+    "id": "example-mooncat",
+    "symbol": "mcat",
+    "name": "MoonCat (fictional example)",
+    "market_cap_rank": 2874,
+    "community_score": null,
+    "developer_score": null,
+    "platforms": {
+      "solana": "MoonCat1111111111111111111111111111111111"
+    },
+    "market_data": {
+      "current_price": {
+        "usd": 0.0004
+      },
+      "market_cap": {
+        "usd": 180000
+      },
+      "fully_diluted_valuation": {
+        "usd": 3600000
+      },
+      "total_volume": {
+        "usd": 900
+      },
+      "price_change_percentage_7d": 420.0,
+      "price_change_percentage_30d": 900.0,
+      "ath_change_percentage": {
+        "usd": -15.0
+      },
+      "circulating_supply": 450000000,
+      "total_supply": 9000000000
+    }
+  },
+  "onchain": {
+    "mint_authority_revoked": false,
+    "supply_onchain": 14000000000
+  }
+}

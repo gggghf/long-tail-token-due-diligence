@@ -1,0 +1,39 @@
+{
+  "_fixture_note": "Illustrative offline snapshot for tests/demo only; values are approximated, not live market data. Use --coin for live CoinGecko data.",
+  "coin": {
+    "id": "pyth-network",
+    "symbol": "pyth",
+    "name": "Pyth Network",
+    "market_cap_rank": 160,
+    "community_score": 66.0,
+    "developer_score": 72.0,
+    "platforms": {
+      "solana": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3"
+    },
+    "market_data": {
+      "current_price": {
+        "usd": 0.07
+      },
+      "market_cap": {
+        "usd": 252000000
+      },
+      "fully_diluted_valuation": {
+        "usd": 700000000
+      },
+      "total_volume": {
+        "usd": 9000000
+      },
+      "price_change_percentage_7d": 6.0,
+      "price_change_percentage_30d": -20.0,
+      "ath_change_percentage": {
+        "usd": -84.0
+      },
+      "circulating_supply": 3600000000,
+      "total_supply": 10000000000
+    }
+  },
+  "onchain": {
+    "mint_authority_revoked": true,
+    "supply_onchain": 10000000000
+  }
+}
