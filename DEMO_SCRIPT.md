@@ -11,7 +11,7 @@ are illustrative offline snapshots, not live prices — say so on camera
    window maximized, notifications off.
 2. Run once to confirm everything is green, then `clear`:
    ```bash
-   python3 -m unittest discover -s tests   # expect: Ran 38 tests ... OK
+   python3 -m unittest discover -s tests   # expect: Ran 44 tests ... OK
    ```
 3. Have these commands ready to paste (don't type them live):
    ```bash
@@ -68,13 +68,13 @@ are illustrative offline snapshots, not live prices — say so on camera
 
 **Run:** `python3 -m unittest discover -s tests`
 **Say:**
-> "38 offline tests cover the scoring boundaries, malformed API payloads,
+> "44 offline tests cover the scoring boundaries, malformed API payloads,
 > both API clients with mocked transports, and the CLI. Weights are explicit
 > constants in `src/scoring.py`. It's heuristic screening over public
 > CoinGecko and Solana data — a first pass that tells you where to dig,
 > not financial advice."
 
-**End screen / last frame:** hold on `Ran 38 tests ... OK` for 2 seconds.
+**End screen / last frame:** hold on `Ran 44 tests ... OK` for 2 seconds.
 
 ## Optional live segment (only if pre-checked)
 
